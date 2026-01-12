@@ -1,156 +1,73 @@
-\chapter{Appendix: User Guide for Professors}
+\chapter{Appendix: User Guide}
 
-Welcome! This tool uses Artificial Intelligence to automatically write detailed legal case briefs for you. You give it a list of cases, and it writes a LaTeX brief for each one.
-
-\textbf{You do NOT need to be a programmer to use this.}
+\section{Overview}
+Welcome! This tool uses Artificial Intelligence to automatically write detailed legal case briefs for you. You give it a list of cases, and it writes a LaTeX brief for each one. You do NOT need to be a programmer to use this.
 
 \section{Checklist: Before You Start}
-
 Gather these three things before doing anything else.
 
-\subsection{1. An ``API Key''}
-This is a password that allows the tool to talk to the AI.
-\begin{itemize}
-    \item \textbf{We recommend: \href{https://openrouter.ai/}{OpenRouter}}.
-    \item \textbf{Why}: It lets you pick and choose different AI models (like Google's Gemini, Anthropic's Claude, or xAI's Grok) without separate subscriptions. It is ``pay as you go'' (usually pennies per brief).
-    \item \textbf{How to get it}:
-    \begin{enumerate}
-        \item Go to \href{https://openrouter.ai/}{openrouter.ai}.
-        \item Sign up and add a small credit (e.g., \$5).
-        \item Create a Key.
-        \item \textbf{Copy it immediately}. It looks like \texttt{sk-or-v1-...}. Paste it into a sticky note; you will need it later.
-    \end{enumerate}
-\end{itemize}
+\subsection{1. An API Key}
+This is a password that allows the tool to talk to the AI. We recommend \textbf{OpenRouter} because it lets you pick and choose different AI models without separate subscriptions.
+\begin{enumerate}
+    \item Go to \url{https://openrouter.ai/}.
+    \item Sign up and add a small credit (e.g., \$5).
+    \item Create a Key.
+    \item Copy it immediately.
+\end{enumerate}
 
-\subsection{2. Your List of Cases (The CSV File)}
-Create a spreadsheet in Excel with two columns: \textbf{Case Name} and \textbf{Citation} (or Year).
-\begin{itemize}
-    \item \textbf{Row 1 (Header)}: \texttt{case\_name}, \texttt{citation}
-    \item \textbf{Row 2+}: \texttt{Marbury v. Madison}, \texttt{1803}
-\end{itemize}
+\subsection{2. Your List of Cases}
+Create a spreadsheet in Excel with two columns: \textbf{Case Name} and \textbf{Citation} (or Year). Save it as \textbf{CSV (Comma Delimited)} named \texttt{cases.csv}.
 
-\textbf{Important}:
+Example format:
 \begin{itemize}
-    \item Save the file as \textbf{CSV (Comma Delimited)}.
-    \item Name it \texttt{cases.csv}.
-    \item Note exactly where you saved it (e.g., your Desktop).
+    \item Row 1: \texttt{case\_name}, \texttt{citation}
+    \item Row 2: \texttt{Marbury v. Madison}, \texttt{1803}
 \end{itemize}
 
 \subsection{3. Determine Your Computer Type}
-You need to download the correct version of the tool.
-
 \begin{itemize}
-    \item \textbf{Windows}: You almost certainly want the \textbf{Windows} version (\texttt{windows-amd64}).
-    \item \textbf{Mac}: Click the Apple Logo (top left) $\rightarrow$ \textit{About This Mac}.
-    \begin{itemize}
-        \item Does it say ``Chip: Apple M1'' (or M2, M3)? $\rightarrow$ Download \textbf{Mac (Apple Silicon)} (\texttt{mac-arm64}).
-        \item Does it say ``Processor: Intel''? $\rightarrow$ Download \textbf{Mac (Intel)} (\texttt{mac-intel}).
-    \end{itemize}
+    \item \textbf{Windows}: Download \texttt{windows-amd64}.
+    \item \textbf{Mac (Apple Silicon)}: Download \texttt{mac-arm64}.
+    \item \textbf{Mac (Intel)}: Download \texttt{mac-intel}.
 \end{itemize}
 
 \section{Step-by-Step Instructions}
 
-\subsection{Step 1: Download the Tool}
-Download the file matching your computer from the links provided to you. Move it to the \textbf{same folder} as your \texttt{cases.csv} file (e.g., create a folder on your Desktop called \texttt{BriefsProject}).
+\subsection{Step 1: Download}
+Move the downloaded tool to the same folder as your \texttt{cases.csv}.
 
-\subsection{Step 2: Open the Command Window}
-This tool runs in a text window, not by clicking an icon.
-
+\subsection{Step 2: Open Command Window}
 \begin{itemize}
-    \item \textbf{Windows}:
-    \begin{enumerate}
-        \item Open your \texttt{BriefsProject} folder.
-        \item Hold \texttt{Shift} + \textbf{Right Click} anywhere in the empty white space of the folder window.
-        \item Select \textbf{``Open PowerShell window here''} (or ``Open in Terminal'').
-    \end{enumerate}
-    
-    \item \textbf{Mac}:
-    \begin{enumerate}
-        \item Open your \texttt{BriefsProject} folder.
-        \item Press \texttt{Cmd + Space} to open Spotlight search, type \texttt{Terminal}, and hit Enter.
-        \item Type \texttt{cd } (type cd followed by a space).
-        \item \textbf{Drag and drop} the \texttt{BriefsProject} folder from Finder into the Terminal window. It will paste the path.
-        \item Hit \textbf{Enter}.
-    \end{enumerate}
+    \item \textbf{Windows}: Shift + Right Click in the folder $\rightarrow$ "Open PowerShell window here".
+    \item \textbf{Mac}: Open Terminal, type \texttt{cd }, drag folder into window, hit Enter.
 \end{itemize}
 
-\subsection{Step 4: Run It!}
-Now you type the command to start the magic. Replace \texttt{YOUR\_KEY\_HERE} with that long \texttt{sk-or-v1...} key you saved earlier.
+\subsection{Step 3: Run It}
+Replace \texttt{YOUR\_KEY} with your actual key.
 
-\textbf{For Mac Users (Apple Silicon)}:
+\textbf{Mac Example}:
 \begin{verbatim}
-./ai-briefs-mac-arm64 --file cases.csv \
-  --provider openrouter \
-  --model "google/gemini-3-flash-preview" \
-  --api-key "YOUR_KEY_HERE"
+./ai-briefs-mac-arm64 --file cases.csv --provider openrouter \
+  --model "google/gemini-3-flash-preview" --api-key "YOUR_KEY"
 \end{verbatim}
 
-\textbf{For Windows Users}:
+\textbf{Windows Example}:
 \begin{verbatim}
-.\ai-briefs-windows-amd64.exe --file cases.csv \
-  --provider openrouter \
-  --model "x-ai/grok-4.1-fast" \
-  --api-key "YOUR_KEY_HERE"
+.\ai-briefs-windows-amd64.exe --file cases.csv --provider openrouter \
+  --model "x-ai/grok-4.1-fast" --api-key "YOUR_KEY"
 \end{verbatim}
-
-\subsection{What Happens Next?}
-\begin{enumerate}
-    \item The tool will list the cases it is working on.
-    \item It creates a new folder called \texttt{Tex}.
-    \item Inside, you will find a \texttt{.tex} file for every case (e.g., \texttt{marbury\_v\_madison.tex}).
-\end{enumerate}
 
 \section{Turning It Into a Book (Overleaf)}
-
-Once the tool finishes, you can turn these text files into a professional PDF book using \href{https://www.overleaf.com/}{Overleaf.com}.
-
-\subsection{1. Create a Project}
 \begin{enumerate}
-    \item Go to Overleaf and click \textbf{New Project} $\rightarrow$ \textbf{Blank Project}.
-    \item Name it ``Constitutional Law Briefs''.
-\end{enumerate}
-
-\subsection{2. Upload Files}
-\begin{enumerate}
-    \item In your project, click the \textbf{Upload} icon (top left).
-    \item Drag and drop the \textbf{entire \texttt{Tex} folder} from your computer into the upload box.
-    \item Also upload the \texttt{template\_main.tex} file provided with this tool.
-\end{enumerate}
-
-\subsection{3. Generate the File List}
-You need to tell LaTeX which files to include. We have a helper script for this.
-\begin{enumerate}
-    \item In your terminal (where you ran the tool), type:
-    \begin{verbatim}
-    ./generate_inputs.sh
-    \end{verbatim}
-    \item It will print a long list like \texttt{\textbackslash input\{Tex/marbury\_v\_madison\}}.
-    \item \textbf{Copy} that entire list.
-\end{enumerate}
-
-\subsection{4. Build the Book}
-\begin{enumerate}
-    \item In Overleaf, rename \texttt{template\_main.tex} to \texttt{main.tex}.
-    \item Open \texttt{main.tex}.
-    \item Paste the list you copied into the section marked \texttt{\% --- YOUR CASE BRIEFS GO HERE ---}.
-    \item Click \textbf{Recompile}.
-    \item You now have a PDF book!
+    \item Create a new Blank Project on Overleaf.
+    \item Upload the entire \texttt{Tex} folder generated by the tool.
+    \item Upload the \texttt{template\_main.tex} file.
+    \item Run \texttt{./generate\_inputs.sh} in your terminal to get the list of inputs.
+    \item Copy that list into the main Overleaf file and recompile.
 \end{enumerate}
 
 \section{Frequently Asked Questions}
-
-\textbf{``Permission Denied'' on Mac?} \\
-Type exactly this and hit Enter: \texttt{chmod +x ai-briefs-mac-arm64} \\
-Then try running the command again.
-
-\textbf{``Unidentified Developer'' Warning?} \\
-Go to System Settings $\rightarrow$ Privacy \& Security. Scroll down and click "Allow Anyway" for the ai-briefs file.
-
-\textbf{Which model should I use?} \\
-We recommend using \textbf{OpenRouter} to access the latest 2026-era models:
 \begin{itemize}
-    \item \texttt{google/gemini-3-flash-preview} (Extremely fast, huge context window)
-    \item \texttt{x-ai/grok-4.1-fast} (Excellent reasoning, unfiltered perspective)
-    \item \texttt{openai/gpt-5} (State of the art reasoning)
-    \item \texttt{anthropic/claude-3.7-opus} (Top-tier legal analysis)
+    \item \textbf{Permission Denied on Mac?}: Run \texttt{chmod +x ai-briefs-mac-arm64}.
+    \item \textbf{Which Model?}: We recommend \texttt{google/gemini-3-flash-preview} or \texttt{x-ai/grok-4.1-fast} via OpenRouter.
 \end{itemize}
