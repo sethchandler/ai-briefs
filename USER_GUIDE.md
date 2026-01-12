@@ -58,27 +58,54 @@ This tool runs in a text window, not by clicking an icon.
     4. **Drag and drop** the `BriefsProject` folder from Finder into the Terminal window. It will paste the path.
     5. Hit **Enter**.
 
-### Step 3: Run It!
+### Step 4: Run It!
 Now you type the command to start the magic. Replace `YOUR_KEY_HERE` with that long `sk-or-v1...` key you saved earlier.
 
-**For Mac Users**:
-Type this and hit Enter:
+**For Mac Users (Apple Silicon)**:
 ```bash
-./ai-briefs-mac-arm64 --file cases.csv --provider openrouter --model "google/gemini-2.0-flash-exp" --api-key "YOUR_KEY_HERE"
+./ai-briefs-mac-arm64 --file cases.csv --provider openrouter --model "google/gemini-3-flash-preview" --api-key "YOUR_KEY_HERE"
 ```
-*(Note: If you have an Intel Mac, replace `arm64` with `intel` in the filename.)*
 
 **For Windows Users**:
-Type this and hit Enter:
 ```powershell
-.\ai-briefs-windows-amd64.exe --file cases.csv --provider openrouter --model "google/gemini-2.0-flash-exp" --api-key "YOUR_KEY_HERE"
+.\ai-briefs-windows-amd64.exe --file cases.csv --provider openrouter --model "x-ai/grok-4.1-fast" --api-key "YOUR_KEY_HERE"
 ```
 
 ### What Happens Next?
 1. The tool will list the cases it is working on.
 2. It creates a new folder called `Tex`.
 3. Inside, you will find a `.tex` file for every case (e.g., `marbury_v_madison.tex`).
-4. You can open these text files or upload them to Overleaf to compile your book.
+
+---
+
+## Turning It Into a Book (Overleaf)
+
+Once the tool finishes, you can turn these text files into a professional PDF book using [Overleaf.com](https://www.overleaf.com/).
+
+### 1. Create a Project
+1. Go to Overleaf and click **New Project** -> **Blank Project**.
+2. Name it "Constitutional Law Briefs".
+
+### 2. Upload Files
+1. In your project, click the **Upload** icon (top left).
+2. Drag and drop the **entire `Tex` folder** from your computer into the upload box.
+3. Also upload the `template_main.tex` file provided with this tool.
+
+### 3. Generate the File List
+You need to tell LaTeX which files to include. We have a helper script for this.
+1. In your terminal (where you ran the tool), type:
+   ```bash
+   ./generate_inputs.sh
+   ```
+2. It will print a long list like `\input{Tex/marbury_v_madison}`.
+3. **Copy** that entire list.
+
+### 4. Build the Book
+1. In Overleaf, rename `template_main.tex` to `main.tex`.
+2. Open `main.tex`.
+3. Paste the list you copied into the section marked `% --- YOUR CASE BRIEFS GO HERE ---`.
+4. Click **Recompile**.
+5. You now have a PDF book!
 
 ## Frequently Asked Questions
 
@@ -90,7 +117,8 @@ Then try running the command again.
 Go to System Settings -> Privacy & Security. Scroll down and click "Allow Anyway" for the ai-briefs file.
 
 **Which model should I use?**
-In the `--model` part of the command, you can put:
-*   `google/gemini-2.0-flash-exp` (Fast, smart, cheap)
-*   `openai/gpt-4o` (Very smart, more expensive)
-*   `anthropic/claude-3.5-sonnet` (Excellent legal reasoning)
+We recommend using **OpenRouter** to access the latest 2026-era models:
+*   `google/gemini-3-flash-preview` (Extremely fast, huge context window)
+*   `x-ai/grok-4.1-fast` (Excellent reasoning, unfiltered perspective)
+*   `openai/gpt-5` (State of the art reasoning)
+*   `anthropic/claude-3.7-opus` (Top-tier legal analysis)

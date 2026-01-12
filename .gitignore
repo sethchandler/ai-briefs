@@ -3,7 +3,7 @@ ai-briefs
 
 # Output
 Tex/
-*.tex
+
 
 # Editor
 .vscode/

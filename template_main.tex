@@ -1,0 +1,40 @@
+\documentclass[12pt]{book}
+\usepackage[utf8]{inputenc}
+\usepackage{setspace}
+\usepackage{titlesec}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue]{hyperref}
+\usepackage{lipsum} % for dummy text
+
+% Formatting
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.5\baselineskip plus 2pt}
+\renewcommand{\baselinestretch}{1.1}
+
+% Chapter Formatting
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries}{}{0pt}{\Huge}
+
+\title{A Briefing Book on Constitutional Law}
+\author{Seth J. Chandler (Ed.), with help from AI}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+\tableofcontents
+
+% Optional: Foreword
+% \input{Tex/foreword} 
+
+\mainmatter
+
+% --- YOUR CASE BRIEFS GO HERE ---
+% Copy and paste the output of generate_inputs.sh below
+% Example:
+% \input{Tex/marbury_v_madison}
+
+% --------------------------------
+
+\backmatter
+\end{document}
