@@ -27,6 +27,8 @@ func main() {
 	provName := flag.String("provider", "gemini", "AI Provider: gemini, openai, claude, openrouter")
 	modelName := flag.String("model", "default", "Model name")
 	apiKey := flag.String("api-key", "", "API Key (optional if env var set)")
+	sysPromptPath := flag.String("system-prompt", "system_prompt.txt", "Path to system prompt file")
+	userPromptPath := flag.String("user-prompt", "user_prompt.txt", "Path to user prompt template file")
 	flag.Parse()
 
 	if *filePath == "" {
@@ -101,7 +103,20 @@ func main() {
 		log.Fatal(err)
 	}
 
-	// 3. Process
+
+	// 3. Load Prompts
+	sysBytes, err := os.ReadFile(*sysPromptPath)
+	if err != nil {
+		log.Fatalf("Failed to read system prompt from %s: %v", *sysPromptPath, err)
+	}
+	userBytes, err := os.ReadFile(*userPromptPath)
+	if err != nil {
+		log.Fatalf("Failed to read user prompt from %s: %v", *userPromptPath, err)
+	}
+	sysPrompt := string(sysBytes)
+	userTemplate := string(userBytes)
+
+	// 4. Process
 	fmt.Printf("Processing %d cases...\n", len(records)-1)
 	for i, row := range records {
 		if i == 0 {
@@ -115,7 +130,7 @@ func main() {
 
 		fmt.Printf("[%d/%d] Generating: %s...\n", i, len(records)-1, caseName)
 
-		content, err := ai.Generate(context.Background(), caseName, citation, *modelName)
+		content, err := ai.Generate(context.Background(), caseName, citation, *modelName, sysPrompt, userTemplate)
 		if err != nil {
 			fmt.Printf("  ERROR: %v\n", err)
 			continue

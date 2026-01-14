@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Generate list of inputs for Overleaf
 # Usage: ./generate_inputs.sh > main.tex
 

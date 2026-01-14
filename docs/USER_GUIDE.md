@@ -78,6 +78,46 @@ Now you type the command to start the magic. Replace `YOUR_KEY_HERE` with that l
 
 ---
 
+## Customizing the AI (Prompts)
+
+The tool reads its instructions from two text files in the same folder. You can edit these files with any text editor (Notepad, TextEdit, VS Code) to change how the AI writes your briefs. **You do NOT need to redownload or rebuild the tool to change these.**
+
+1.  `system_prompt.txt`: Contains the "rules" for the AI (the 9-section structure, the LaTeX formatting rules, formatting rules, etc.).
+2.  `user_prompt.txt`: Contains the template for asking for a specific case (Case Name and Citation).
+
+To customize your briefs, simply open `system_prompt.txt`, change the instructions (e.g., "Add a 10th section on Policy Implications"), save the file, and run the tool again.
+
+## Command Reference
+
+| Flag | Description | Default |
+| :--- | :--- | :--- |
+| `--file` | **(Required)** Path to your CSV file containing cases. | - |
+| `--provider` | AI Service: `gemini`, `openai`, `openrouter`. | `gemini` |
+| `--model` | Specific Model ID (e.g., `gpt-4o`, `anthropic/claude-3.5-sonnet`). | `default` |
+| `--output` | Folder where `.tex` files will be saved. | `Tex` |
+| `--api-key` | Your API Key (if not set via environment variable). | - |
+| `--system-prompt`| Path to a custom system instructions file. | `system_prompt.txt` |
+| `--user-prompt` | Path to a custom user template file. | `user_prompt.txt` |
+
+### Examples
+
+**Basic Run:**
+```bash
+./ai-briefs --file cases.csv
+```
+
+**Using a Specific Model:**
+```bash
+./ai-briefs --file cases.csv --provider openrouter --model "anthropic/claude-3.5-sonnet"
+```
+
+**Using Custom Prompt Files:**
+```bash
+./ai-briefs --file cases.csv --system-prompt my_special_rules.txt
+```
+
+---
+
 ## Turning It Into a Book (Overleaf)
 
 Once the tool finishes, you can turn these text files into a professional PDF book using [Overleaf.com](https://www.overleaf.com/).

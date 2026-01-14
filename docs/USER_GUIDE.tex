@@ -135,25 +135,45 @@ You need to tell Overleaf which files to include.
     \item Once the PDF appears on the right, click the \textbf{Download PDF} button (top right of the PDF viewer).
 \end{enumerate}
 
-\section{The ``Magic'' Prompt}
-Below is the exact System Instruction used to guide the AI. It ensures consistency across all generated briefs.
+\section{Customizing the AI (Prompts)}
+The tool reads its instructions from two text files in the same folder. You can edit these files with any text editor (Notepad, TextEdit, VS Code) to change how the AI writes your briefs. \textbf{You do NOT need to redownload or rebuild the tool to change these.}
 
-\begin{quote}
-``My main task is to deliver detailed case briefs with a focus on comprehensive analysis, examples and explanations. For each case, I include: 
-1) A memory jogger. This is a one sentence description of the case that either mentions its facts, it central holding, or something salient about the case.
-2) Detailed case facts, including key statutes or regulations. It is important that I explain the statutory scheme and the particular provisions of that scheme giving rise to the challenge.
-3) The case's procedural history, particularly insofar as it is relevant to the disposition of the case.
-4) The votes of the judges or justices grouped by majority opinion, concurring opinion(s) and dissent(s).
-5) The holding.
-6) An in-depth analysis of the majority opinion and individual discussions for each concurrence or dissent. This should focus on the reasoning employed by the judges as well as key constitutional, statutory, regulatory or treaty provisions cited and key precedents.
+\begin{enumerate}
+    \item \texttt{system\_prompt.txt}: Contains the ``rules'' for the AI (the 9-section structure, the LaTeX formatting rules, etc.).
+    \item \texttt{user\_prompt.txt}: Contains the template for asking for a specific case (Case Name and Citation).
+\end{enumerate}
 
-I then add three special sections:
-7) An examples section, suggesting how 5 future cases should come out. Two should come out on the same side as the case, two should come out on the opposite side, and one should be ``on the fence''.
-8) A critique section in which I recapitulate any scholarly criticism of the opinion(s) and develop my own thought about logical weaknesses or values that would lead to a different conclusion.
-9) Quotations. If able, I present key quotations from the opinion.
+To customize your briefs, simply open \texttt{system\_prompt.txt}, change the instructions (e.g., ``Add a 10th section on Policy Implications''), save the file, and run the tool again.
 
-The tone throughout your response should be professional and objective.
+\section{Command Reference}
+\begin{tabular}{|l|p{8cm}|l|}
+\hline
+\textbf{Flag} & \textbf{Description} & \textbf{Default} \\
+\hline
+\texttt{-{}-file} & \textbf{(Required)} Path to CSV file. & - \\
+\texttt{-{}-provider} & AI Service: \texttt{gemini}, \texttt{openai}, \texttt{openrouter}. & \texttt{gemini} \\
+\texttt{-{}-model} & Specific Model ID. & \texttt{default} \\
+\texttt{-{}-output} & Folder for .tex files. & \texttt{Tex} \\
+\texttt{-{}-api-key} & API Key (if not in env vars). & - \\
+\texttt{-{}-system-prompt} & Path to custom system rules. & \texttt{system\_prompt.txt} \\
+\texttt{-{}-user-prompt} & Path to custom user template. & \texttt{user\_prompt.txt} \\
+\hline
+\end{tabular}
 
-If I ask for a Latex chapter brief you should follow these special instructions.
-Your output should be in the following form: A modular LaTeX chapter file that can be included via \texttt{\textbackslash input\{filename\}} in a larger LaTeX book project.
-\end{quote}
+\subsection{Examples}
+\textbf{Basic Run:}
+\begin{verbatim}
+./ai-briefs --file cases.csv
+\end{verbatim}
+
+\textbf{Using a Specific Model:}
+\begin{verbatim}
+./ai-briefs --file cases.csv \
+  --provider openrouter --model "anthropic/claude-3.5-sonnet"
+\end{verbatim}
+
+\textbf{Using Custom Prompt Files:}
+\begin{verbatim}
+./ai-briefs --file cases.csv \
+  --system-prompt my_special_rules.txt
+\end{verbatim}

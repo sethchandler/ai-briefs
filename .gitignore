@@ -1,13 +1,33 @@
 # Binaries
 ai-briefs
+ai-briefs-*
+*.exe
+dist/
 
 # Output
 Tex/
+Tex-*/
+Constitutional_Law_Briefs/
+includes.tex
 
+# Data (Sensitive: User's real cases)
+*.csv
+!dummy.csv
+!examples/*.csv
+!cases.csv # Actually, let's ignore cases.csv in root so user data isn't tracked, but keep example in examples/
+
+# LaTeX Artifacts
+*.aux
+*.log
+*.pdf
+*.fls
+*.fdb_latexmk
+*.synctex.gz
 
 # Editor
 .vscode/
 .idea/
+*.swp
 
 # OS
 .DS_Store

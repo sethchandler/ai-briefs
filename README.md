@@ -61,6 +61,8 @@ Marbury v. Madison,5 U.S. 137
 | `--provider` | AI Provider: `gemini`, `openai`, `openrouter` | `gemini` |
 | `--model` | Specific model ID (e.g., `gpt-4o`, `x-ai/grok-4.1`) | `default` |
 | `--api-key` | API Key (overrides env vars) | - |
+| `--system-prompt` | Path to custom system instructions | `system_prompt.txt` |
+| `--user-prompt` | Path to custom user template | `user_prompt.txt` |
 
 ### Environment Variables
 You can set these instead of passing `--api-key` every time:
@@ -68,27 +70,20 @@ You can set these instead of passing `--api-key` every time:
 - `OPENAI_API_KEY`
 - `OPENROUTER_API_KEY`
 
-## Examples
+## Documentation & Guide
 
-**1. Using Google Gemini (Default)**
-```bash
-export GOOGLE_API_KEY="your_key"
-./ai-briefs --file cases.csv
-```
+For a detailed walkthrough for non-programmers, please see the **[User Guide](docs/USER_GUIDE.md)** (also available as a printable [PDF source](docs/USER_GUIDE.tex)).
 
-**2. Using OpenAI GPT-4o**
-```bash
-export OPENAI_API_KEY="your_key"
-./ai-briefs --file cases.csv --provider openai --model gpt-4o
-```
+## Customization
 
-**3. Using OpenRouter (e.g., for Claude 3.5 Sonnet)**
-```bash
-export OPENROUTER_API_KEY="your_key"
-./ai-briefs --file cases.csv --provider openrouter --model "anthropic/claude-3.5-sonnet"
-```
+You can customize the AI's behavior by editing the two text files in the root directory:
+1.  `system_prompt.txt`: The system instructions (LaTeX rules, section structure).
+2.  `user_prompt.txt`: The user template (how the case is presented).
 
-**4. Using OpenRouter (e.g., for Grok)**
-```bash
-./ai-briefs --file cases.csv --provider openrouter --model "x-ai/grok-4.1-fast" --api-key "sk-or-..."
-```
+## Repository Structure
+
+- `docs/`: Comprehensive User Guides.
+- `examples/`: Example CSV inputs and LaTeX templates.
+- `scripts/`: Helper scripts for build and PDF generation.
+- `internal/`: Go source code.
+

@@ -1,0 +1,6 @@
+
+Please generate a detailed case brief for the following case:
+**Case Name**: %s
+**Citation**: %s
+
+Output Format: Raw LaTeX chapter (no preamble, no markdown).

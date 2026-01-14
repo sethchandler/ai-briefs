@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ai-briefs/cli/internal/templates"
+
 	"github.com/google/generative-ai-go/genai"
 	openai "github.com/sashabaranov/go-openai"
 	"google.golang.org/api/option"
 )
 
 type Provider interface {
-	Generate(ctx context.Context, caseName, citation, model string) (string, error)
+	Generate(ctx context.Context, caseName, citation, model, systemPrompt, userTemplate string) (string, error)
 }
 
 // --- Gemini ---
@@ -33,16 +33,16 @@ func NewGemini(apiKey string) (*GeminiProvider, error) {
 	return &GeminiProvider{client: client}, nil
 }
 
-func (g *GeminiProvider) Generate(ctx context.Context, caseName, citation, modelName string) (string, error) {
+func (g *GeminiProvider) Generate(ctx context.Context, caseName, citation, modelName, systemPrompt, userTemplate string) (string, error) {
 	if modelName == "" || modelName == "default" {
 		modelName = "gemini-1.5-flash"
 	}
 	model := g.client.GenerativeModel(modelName)
 	model.SystemInstruction = &genai.Content{
-		Parts: []genai.Part{genai.Text(templates.SystemPrompt)},
+		Parts: []genai.Part{genai.Text(systemPrompt)},
 	}
 
-	prompt := fmt.Sprintf(templates.UserPromptTemplate, caseName, citation)
+	prompt := fmt.Sprintf(userTemplate, caseName, citation)
 	resp, err := model.GenerateContent(ctx, genai.Text(prompt))
 	if err != nil {
 		return "", err
@@ -75,18 +75,18 @@ func NewOpenAI(apiKey, baseURL string) *OpenAIProvider {
 	return &OpenAIProvider{client: openai.NewClientWithConfig(config)}
 }
 
-func (o *OpenAIProvider) Generate(ctx context.Context, caseName, citation, modelName string) (string, error) {
+func (o *OpenAIProvider) Generate(ctx context.Context, caseName, citation, modelName, systemPrompt, userTemplate string) (string, error) {
 	if modelName == "" || modelName == "default" {
 		modelName = "gpt-4o"
 	}
-	prompt := fmt.Sprintf(templates.UserPromptTemplate, caseName, citation)
+	prompt := fmt.Sprintf(userTemplate, caseName, citation)
 	
 	resp, err := o.client.CreateChatCompletion(
 		ctx,
 		openai.ChatCompletionRequest{
 			Model: modelName,
 			Messages: []openai.ChatCompletionMessage{
-				{Role: openai.ChatMessageRoleSystem, Content: templates.SystemPrompt},
+				{Role: openai.ChatMessageRoleSystem, Content: systemPrompt},
 				{Role: openai.ChatMessageRoleUser, Content: prompt},
 			},
 		},
