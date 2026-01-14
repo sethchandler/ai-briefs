@@ -1,11 +1,11 @@
 # Binaries
-ai-briefs
-ai-briefs-*
-*.exe
-dist/
+# We mostly want to track release binaries in a specific folder, but if the user wants them in root, we allow it.
+# ai-briefs
+# ai-briefs-*
 
 # Output
-Tex/
+# User explicitly wants to track generated output
+# Tex/
 Tex-*/
 Constitutional_Law_Briefs/
 includes.tex
