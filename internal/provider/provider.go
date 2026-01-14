@@ -35,7 +35,7 @@ func NewGemini(apiKey string) (*GeminiProvider, error) {
 
 func (g *GeminiProvider) Generate(ctx context.Context, caseName, citation, modelName, systemPrompt, userTemplate string) (string, error) {
 	if modelName == "" || modelName == "default" {
-		modelName = "gemini-1.5-flash"
+		modelName = "gemini-3-flash-preview"
 	}
 	model := g.client.GenerativeModel(modelName)
 	model.SystemInstruction = &genai.Content{
@@ -77,7 +77,7 @@ func NewOpenAI(apiKey, baseURL string) *OpenAIProvider {
 
 func (o *OpenAIProvider) Generate(ctx context.Context, caseName, citation, modelName, systemPrompt, userTemplate string) (string, error) {
 	if modelName == "" || modelName == "default" {
-		modelName = "gpt-4o"
+		modelName = "gpt-5-mini"
 	}
 	prompt := fmt.Sprintf(userTemplate, caseName, citation)
 	
